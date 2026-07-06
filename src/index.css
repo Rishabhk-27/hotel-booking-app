@@ -1,0 +1,385 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+/* Responsive Grid */
+.hotel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* Card Styling */
+/* Upgraded Hotel Cards */
+.hotel-card {
+  background: #ffffff;
+  /* Added a transparent border so the card doesn't "jump" when hovered */
+  border: 1px solid transparent; 
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+  overflow: hidden;
+}
+
+.hotel-card:hover { 
+  transform: translateY(-10px); /* Lifts the card up */
+  
+  /* 🌟 The Glowing Outline Magic 🌟 */
+  box-shadow: 0 0 20px 5px rgba(0, 123, 255, 0.25), 0 15px 30px rgba(0,0,0,0.1);
+  border: 1px solid rgba(0, 123, 255, 0.6); 
+}
+.hotel-image { width: 100%; height: 200px; object-fit: cover; }
+.hotel-info { padding: 15px; }
+.btn { 
+  display: inline-block; 
+  margin-top: 10px; 
+  padding: 8px 12px; 
+  background: #007bff; 
+  color: white; 
+  text-decoration: none; 
+  border-radius: 4px; 
+}
+
+/* Navigation Bar */
+.navbar {
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 20px;
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  text-decoration: none;
+}
+
+/* Loader Styles */
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+}
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* Details Page Grid */
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 20px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+@media (max-width: 768px) {
+  .details-grid { grid-template-columns: 1fr; }
+}
+
+/* Details Page Elements */
+.details-image {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.location-tag { color: #666; margin: 10px 0; }
+.price-tag {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 20px 0;
+  color: #007bff;
+}
+.price-tag h3 { font-size: 2rem; }
+.description { margin-bottom: 30px; line-height: 1.6; color: #444; }
+
+/* Buttons */
+.btn-outline {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #007bff;
+  color: #007bff;
+  text-decoration: none;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  transition: all 0.2s;
+}
+.btn-outline:hover { background: #007bff; color: #fff; }
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.btn-primary:hover { background: #0056b3; }
+.text-center { text-align: center; margin-top: 50px; }
+
+/* =========================================
+   🌟 NEW UI: SIDE-BY-SIDE TRACK & CIRCLE FILTERS 🌟
+========================================= */
+
+/* 1. The Side-by-Side Image Track */
+.carousel-container {
+  width: 100%;
+  overflow: hidden;
+  background: #f8f9fa;
+  padding: 30px 0;
+  white-space: nowrap;
+}
+.carousel-track {
+  display: inline-flex;
+  gap: 20px;
+  /* This creates the infinite sliding animation */
+  animation: slideTrack 1000s linear infinite; 
+}
+.carousel-track:hover {
+  animation-play-state: paused; /* Stops sliding when you hover over it! */
+}
+.carousel-img {
+  width: 280px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+@keyframes slideTrack {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } 
+}
+
+/* 2. The Circular Buttons */
+.location-filters {
+  display: flex;
+  gap: 15px;
+  padding: 30px 0;
+  justify-content: center;
+  flex-wrap: wrap; /* Allows them to drop to the next line if there are too many */
+}
+.circle-btn {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%; /* This makes it a perfect circle */
+  border: 2px solid #e0e0e0;
+  background: #ffffff;
+  color: #444;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.circle-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+  border-color: #007bff;
+}
+/* When a circle is clicked, it turns blue */
+.circle-btn.active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+  transform: scale(1.05);
+  box-shadow: 0 8px 15px rgba(0,123,255,0.3);
+}
+/* =========================================
+   🌟 TOP HERO SLIDER (IMAGES FROM RIGHT) 🌟
+========================================= */
+
+.hero-slider-section {
+  position: relative;
+  width: 100%;
+  height: 60vh; /* Takes up 60% of the screen height */
+  min-height: 400px;
+  overflow: hidden;
+  background-color: #111;
+}
+
+.hero-images-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  /* Total 20 seconds for 5 images to complete one loop */
+  animation: slideFromRight 20s infinite;
+}
+
+/* The Magic Math for sliding from the right */
+@keyframes slideFromRight {
+  0%   { transform: translateX(100%); opacity: 0; }
+  5%   { transform: translateX(0); opacity: 1; }
+  20%  { transform: translateX(0); opacity: 1; }
+  25%  { transform: translateX(-50%); opacity: 0; }
+  100% { transform: translateX(-50%); opacity: 0; }
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* Dark tint so the white text is readable */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.hero-overlay h1 {
+  color: #ffffff;
+  font-size: 4rem; /* Massive, bold text just like your image */
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 3px 3px 8px rgba(0,0,0,0.6);
+  text-align: center;
+  padding: 0 20px;
+}
+
+/* Add a little breathing room for the layout below */
+.carousel-container {
+  margin-top: 10px;
+  margin-bottom: 50px;
+}
+
+/* =========================================
+   🌟 CART & NAVBAR STYLES 🌟
+========================================= */
+
+/* Navbar Cart Link */
+.cart-link {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cart-badge {
+  background: #007bff;
+  color: white;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+/* Cart Page Layout */
+.cart-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+}
+@media (max-width: 768px) {
+  .cart-layout { grid-template-columns: 1fr; }
+}
+
+/* Cart Items */
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.cart-item {
+  display: flex;
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  align-items: center;
+  gap: 20px;
+}
+.cart-item-img {
+  width: 120px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.cart-item-details {
+  flex-grow: 1;
+}
+.cart-item-details h3 { font-size: 1.2rem; margin-bottom: 5px; }
+.cart-item-details p { color: #666; font-size: 0.9rem; margin-bottom: 8px; }
+.cart-item-price { color: #007bff; }
+
+/* Remove Button */
+.btn-remove {
+  background: #ff4d4f;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+.btn-remove:hover { background: #d9363e; }
+
+/* Summary Box */
+.cart-summary {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  height: fit-content;
+}
+.cart-summary h3 {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  color: #444;
+}
+.summary-row.total {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #111;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+  margin-top: 10px;
+}
